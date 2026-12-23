@@ -21,13 +21,6 @@ async function getPrograms() {
   }
 }
 
-const stats = [
-  { value: "2", label: "Internship tracks" },
-  { value: "3", label: "Tiers per track" },
-  { value: "INR", label: "Transparent pricing" },
-  { value: "100%", label: "Verifiable certificates" },
-];
-
 const solutions = [
   {
     icon: (
@@ -35,8 +28,9 @@ const solutions = [
         <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
       </svg>
     ),
-    title: "AI & Machine Learning Solutions",
+    title: "AI & Machine Learning",
     desc: "Custom AI chatbots, predictive analytics, computer vision, and workflow automation tailored to your business.",
+    chip: "badge-sky",
   },
   {
     icon: (
@@ -45,8 +39,9 @@ const solutions = [
         <path d="M8 21h8M12 17v4" />
       </svg>
     ),
-    title: "Cloud & Web Deployment",
+    title: "Cloud & Deployment",
     desc: "Zero-downtime CI/CD pipelines, AWS/GCP server management, Docker containerization, and high-speed web hosting.",
+    chip: "badge-mint",
   },
   {
     icon: (
@@ -57,27 +52,28 @@ const solutions = [
     ),
     title: "Custom Web Development",
     desc: "Full-stack enterprise web applications, SaaS platforms, and dynamic portals built for performance and security.",
+    chip: "badge-pink",
   },
 ];
 
 const caseStudies = [
   {
     badge: "Web Deployment",
-    badgeClass: "badge-cyan",
     client: "ShopKart Retail",
     title: "AutoScale E-Commerce Cloud",
     desc: "Migrated a high-traffic retail platform to a load-balanced Kubernetes cluster with 99.99% uptime.",
     metric: "99.99%",
     metricLabel: "Uptime SLA",
+    accent: "var(--mint)",
   },
   {
     badge: "AI Solution",
-    badgeClass: "badge-indigo",
     client: "FinCorp India",
     title: "FinBot AI Assistant",
     desc: "Deployed an NLP-driven customer support assistant reducing ticket resolution time by 65%.",
     metric: "65%",
     metricLabel: "Faster resolution",
+    accent: "var(--sky)",
   },
 ];
 
@@ -89,6 +85,7 @@ const blogPosts = [
     excerpt:
       "Artificial Intelligence has moved beyond simple chat interfaces. Today, autonomous AI agents handle end-to-end operations from supply chain forecasting to automated code deployment...",
     slug: "ai-agents-transforming-enterprises",
+    chip: "badge-sky",
     tag: "AI Engineering",
   },
   {
@@ -98,6 +95,7 @@ const blogPosts = [
     excerpt:
       "Deploying updates without disrupting active users is critical. Using Blue-Green deployment strategies and automated health checks ensures seamless releases...",
     slug: "zero-downtime-deployment",
+    chip: "badge-mint",
     tag: "DevOps",
   },
 ];
@@ -110,20 +108,36 @@ export default async function HomePage() {
   return (
     <>
       {/* ── HERO ─────────────────────────────────────────────────── */}
-      <section className="relative min-h-screen flex items-center overflow-hidden" aria-label="Hero">
-        <div className="absolute inset-0 bg-grid opacity-60" />
+      <section
+        className="relative min-h-screen flex items-center overflow-hidden"
+        style={{ background: "var(--surface-base)" }}
+        aria-label="Hero"
+      >
+        {/* Blob decorations */}
+        <Blob
+          color="var(--yellow)"
+          className="absolute w-72 h-72 opacity-70"
+          style={{ top: "12%", left: "35%", transform: "rotate(-15deg)" }}
+        />
+        <Blob
+          color="var(--pink)"
+          className="absolute w-48 h-48 opacity-50"
+          style={{ bottom: "20%", left: "30%", transform: "rotate(25deg)" }}
+        />
 
         <div className="wrap relative z-10 pt-28 pb-20">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             {/* Left — copy */}
-            <div>
-              <div className="badge badge-cyan mb-6 inline-flex">
+            <div className="relative z-10">
+              <div className="badge badge-yellow mb-6 inline-flex">
                 Engineering Studio + Internship Academy
               </div>
 
-              <h1 className="mb-6">
+              <h1 className="mb-6" style={{ color: "var(--ink)" }}>
                 Build real systems.{" "}
-                <span className="text-cyan-400">Ship production code.</span>{" "}
+                <span style={{ color: "var(--ink)", background: "var(--yellow)", borderRadius: "8px", padding: "0 8px", display: "inline" }}>
+                  Ship production code.
+                </span>{" "}
                 Earn verified credentials.
               </h1>
 
@@ -136,27 +150,35 @@ export default async function HomePage() {
               <div className="flex flex-wrap gap-4 mb-14">
                 <Link href="/internships" className="btn btn-primary btn-lg">
                   View Internship Tracks
-                  <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
+                  <span className="arrow-pill" aria-hidden="true">
+                    <svg width="11" height="11" fill="none" stroke="#111" strokeWidth="2.5" viewBox="0 0 24 24">
+                      <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                  </span>
                 </Link>
                 <Link href="/tutorials" className="btn btn-secondary btn-lg">
                   Explore Tutorials
                 </Link>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
-                {stats.map((s) => (
-                  <div key={s.label}>
-                    <div className="text-2xl font-bold mb-0.5" style={{ color: "var(--text-primary)" }}>{s.value}</div>
-                    <div className="text-xs" style={{ color: "var(--text-muted)" }}>{s.label}</div>
+              {/* Stats — factual only */}
+              <div className="grid grid-cols-2 gap-6 max-w-xs">
+                {[
+                  { value: "2", label: "Internship tracks" },
+                  { value: "3", label: "Tiers per track" },
+                  { value: "INR", label: "Transparent pricing" },
+                  { value: "100%", label: "Verifiable certificates" },
+                ].map((s) => (
+                  <div key={s.label} className="flex flex-col">
+                    <div className="text-2xl font-black" style={{ color: "var(--ink)" }}>{s.value}</div>
+                    <div className="text-xs font-semibold mt-0.5" style={{ color: "var(--ink-muted)" }}>{s.label}</div>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Right — terminal */}
-            <div className="hidden lg:block">
+            {/* Right — terminal code preview */}
+            <div className="hidden lg:block relative z-10">
               <HeroTerminal />
             </div>
           </div>
@@ -164,11 +186,15 @@ export default async function HomePage() {
       </section>
 
       {/* ── INTERNSHIP TRACKS ─────────────────────────────────────── */}
-      <section className="section-pad bg-[#080E1A] relative">
-        <div className="absolute inset-0 bg-grid opacity-30" />
-        <div className="wrap relative">
+      <section className="section-pad relative overflow-hidden" style={{ background: "var(--surface-section)" }}>
+        <Blob
+          color="var(--mint)"
+          className="absolute w-64 h-64 opacity-40"
+          style={{ top: "-5%", right: "-5%" }}
+        />
+        <div className="wrap relative z-10">
           <div className="text-center mb-14">
-            <div className="badge badge-indigo mb-4">Two Flagship Tracks</div>
+            <div className="badge badge-dark mb-4">Two Flagship Tracks</div>
             <h2 className="mb-4">Choose your engineering path</h2>
             <p className="max-w-xl mx-auto">
               Real curricula, real projects, real mentors. Both tracks end with
@@ -186,9 +212,9 @@ export default async function HomePage() {
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/50 to-transparent" />
+                <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(247,244,240,0.95) 0%, rgba(247,244,240,0.4) 60%, transparent 100%)" }} />
                 <div className="absolute bottom-4 left-5">
-                  <span className="badge badge-cyan">Web Development</span>
+                  <span className="badge badge-mint">Web Development</span>
                 </div>
               </div>
               <div className="p-6">
@@ -199,21 +225,30 @@ export default async function HomePage() {
                 </p>
                 <div className="flex flex-wrap gap-2 mb-6">
                   {webPrograms[0]?.techStack.slice(0, 5).map((tech) => (
-                    <span key={tech} className="text-xs px-2.5 py-1 rounded-md bg-white/[0.05] border border-white/[0.07]" style={{ color: "var(--text-secondary)" }}>
+                    <span
+                      key={tech}
+                      className="text-xs px-2.5 py-1 rounded-full font-semibold"
+                      style={{ background: "var(--surface-section)", color: "var(--ink-mid)", border: "1.5px solid var(--border)" }}
+                    >
                       {tech}
                     </span>
                   ))}
                 </div>
                 <div className="flex items-center justify-between">
                   <div>
-                    <div className="text-xs mb-1" style={{ color: "var(--text-muted)" }}>Starting from</div>
-                    <div className="text-xl font-bold" style={{ color: "var(--text-primary)" }}>
+                    <div className="text-xs mb-1" style={{ color: "var(--ink-muted)" }}>Starting from</div>
+                    <div className="text-xl font-black" style={{ color: "var(--ink)" }}>
                       ₹{webPrograms[0]?.priceInr.toLocaleString("en-IN") ?? "—"}
-                      <span className="text-sm font-normal ml-1" style={{ color: "var(--text-muted)" }}>/ 4 weeks</span>
+                      <span className="text-sm font-semibold ml-1" style={{ color: "var(--ink-muted)" }}>/ 4 weeks</span>
                     </div>
                   </div>
                   <Link href="/internships/web-dev-foundation" className="btn btn-primary btn-sm">
-                    Explore Track →
+                    Explore
+                    <span className="arrow-pill" style={{ width: "20px", height: "20px" }} aria-hidden="true">
+                      <svg width="9" height="9" fill="none" stroke="#111" strokeWidth="2.5" viewBox="0 0 24 24">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                      </svg>
+                    </span>
                   </Link>
                 </div>
               </div>
@@ -228,9 +263,9 @@ export default async function HomePage() {
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/50 to-transparent" />
+                <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(247,244,240,0.95) 0%, rgba(247,244,240,0.4) 60%, transparent 100%)" }} />
                 <div className="absolute bottom-4 left-5">
-                  <span className="badge badge-indigo">AI & Machine Learning</span>
+                  <span className="badge badge-sky">AI & Machine Learning</span>
                 </div>
               </div>
               <div className="p-6">
@@ -241,21 +276,30 @@ export default async function HomePage() {
                 </p>
                 <div className="flex flex-wrap gap-2 mb-6">
                   {aiPrograms[0]?.techStack.slice(0, 5).map((tech) => (
-                    <span key={tech} className="text-xs px-2.5 py-1 rounded-md bg-white/[0.05] border border-white/[0.07]" style={{ color: "var(--text-secondary)" }}>
+                    <span
+                      key={tech}
+                      className="text-xs px-2.5 py-1 rounded-full font-semibold"
+                      style={{ background: "var(--surface-section)", color: "var(--ink-mid)", border: "1.5px solid var(--border)" }}
+                    >
                       {tech}
                     </span>
                   ))}
                 </div>
                 <div className="flex items-center justify-between">
                   <div>
-                    <div className="text-xs mb-1" style={{ color: "var(--text-muted)" }}>Starting from</div>
-                    <div className="text-xl font-bold" style={{ color: "var(--text-primary)" }}>
+                    <div className="text-xs mb-1" style={{ color: "var(--ink-muted)" }}>Starting from</div>
+                    <div className="text-xl font-black" style={{ color: "var(--ink)" }}>
                       ₹{aiPrograms[0]?.priceInr.toLocaleString("en-IN") ?? "—"}
-                      <span className="text-sm font-normal ml-1" style={{ color: "var(--text-muted)" }}>/ 4 weeks</span>
+                      <span className="text-sm font-semibold ml-1" style={{ color: "var(--ink-muted)" }}>/ 4 weeks</span>
                     </div>
                   </div>
                   <Link href="/internships/aiml-foundation" className="btn btn-primary btn-sm">
-                    Explore Track →
+                    Explore
+                    <span className="arrow-pill" style={{ width: "20px", height: "20px" }} aria-hidden="true">
+                      <svg width="9" height="9" fill="none" stroke="#111" strokeWidth="2.5" viewBox="0 0 24 24">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                      </svg>
+                    </span>
                   </Link>
                 </div>
               </div>
@@ -271,10 +315,15 @@ export default async function HomePage() {
       </section>
 
       {/* ── ENTERPRISE SOLUTIONS ──────────────────────────────────── */}
-      <section className="section-pad relative">
-        <div className="wrap">
+      <section className="section-pad relative overflow-hidden" style={{ background: "var(--surface-base)" }}>
+        <Blob
+          color="var(--pink)"
+          className="absolute w-56 h-56 opacity-30"
+          style={{ bottom: "10%", right: "5%" }}
+        />
+        <div className="wrap relative z-10">
           <div className="max-w-2xl mb-14">
-            <div className="badge badge-cyan mb-4">Enterprise Engineering</div>
+            <div className="badge badge-yellow mb-4">Enterprise Engineering</div>
             <h2 className="mb-4">Welcome to Anand Info Media Solutions Pvt Ltd</h2>
             <p className="leading-relaxed">
               At Anand Info Media Solutions, we bridge the gap between cutting-edge
@@ -288,20 +337,22 @@ export default async function HomePage() {
             {solutions.map((s) => (
               <div key={s.title} className="card p-6">
                 <div
-                  className="w-10 h-10 rounded-lg flex items-center justify-center mb-4"
-                  style={{ background: "var(--accent-muted)", color: "var(--accent)" }}
+                  className="w-11 h-11 rounded-2xl flex items-center justify-center mb-5"
+                  style={{ background: "var(--surface-section)" }}
                 >
                   {s.icon}
                 </div>
-                <h3 className="text-base font-semibold mb-2" style={{ color: "var(--text-primary)" }}>{s.title}</h3>
+                <div className="mb-2">
+                  <span className={`badge ${s.chip} mb-3`}>{s.title}</span>
+                </div>
                 <p className="text-sm leading-relaxed">{s.desc}</p>
                 <Link
                   href="/contact"
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium transition-colors"
-                  style={{ color: "var(--accent)" }}
+                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold transition-colors"
+                  style={{ color: "var(--ink)" }}
                 >
                   Enquire now
-                  <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                     <path d="M5 12h14M12 5l7 7-7 7" />
                   </svg>
                 </Link>
@@ -312,24 +363,33 @@ export default async function HomePage() {
       </section>
 
       {/* ── CASE STUDIES ─────────────────────────────────────────── */}
-      <section className="section-pad bg-[#080E1A]">
+      <section className="section-pad" style={{ background: "var(--surface-section)" }}>
         <div className="wrap">
           <div className="text-center mb-12">
-            <div className="badge badge-cyan mb-4">Client Work</div>
+            <div className="badge badge-pink mb-4">Client Work</div>
             <h2>Featured deployments & AI projects</h2>
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
             {caseStudies.map((cs) => (
-              <div key={cs.title} className="card p-8">
+              <div
+                key={cs.title}
+                className="card p-8"
+                style={{ borderTopWidth: "4px", borderTopColor: cs.accent }}
+              >
                 <div className="flex items-start justify-between mb-6">
                   <div>
-                    <span className={`badge mb-3 ${cs.badgeClass}`}>{cs.badge}</span>
-                    <div className="text-xs" style={{ color: "var(--text-muted)" }}>{cs.client}</div>
+                    <span
+                      className="badge mb-3"
+                      style={{ background: cs.accent, color: "var(--ink)", border: "none" }}
+                    >
+                      {cs.badge}
+                    </span>
+                    <div className="text-xs font-semibold mt-1" style={{ color: "var(--ink-muted)" }}>{cs.client}</div>
                   </div>
                   <div className="text-right">
-                    <div className="text-3xl font-bold" style={{ color: "var(--accent)" }}>{cs.metric}</div>
-                    <div className="text-xs" style={{ color: "var(--text-muted)" }}>{cs.metricLabel}</div>
+                    <div className="text-3xl font-black" style={{ color: "var(--ink)" }}>{cs.metric}</div>
+                    <div className="text-xs font-semibold" style={{ color: "var(--ink-muted)" }}>{cs.metricLabel}</div>
                   </div>
                 </div>
                 <h3 className="mb-3">{cs.title}</h3>
@@ -341,22 +401,27 @@ export default async function HomePage() {
       </section>
 
       {/* ── MENTORSHIP CTA ────────────────────────────────────────── */}
-      <section className="section-pad relative overflow-hidden">
-        <div className="absolute inset-0">
-          <Image
-            src="/assets/img/mentorship-studio.webp"
-            alt="Mentorship studio"
-            fill
-            className="object-cover opacity-20"
-          />
-          <div className="absolute inset-0" style={{ background: "linear-gradient(to right, var(--ink-900) 40%, rgba(8,15,30,0.7) 100%)" }} />
-        </div>
-
+      <section
+        className="section-pad relative overflow-hidden"
+        style={{ background: "var(--yellow)" }}
+      >
+        <Blob
+          color="rgba(255,255,255,0.4)"
+          className="absolute w-72 h-72"
+          style={{ top: "-20%", right: "10%" }}
+        />
+        <Blob
+          color="rgba(255,255,255,0.25)"
+          className="absolute w-48 h-48"
+          style={{ bottom: "-15%", left: "5%" }}
+        />
         <div className="wrap relative z-10">
           <div className="max-w-2xl">
-            <div className="badge badge-cyan mb-6">Mentorship-first</div>
-            <h2 className="mb-6">Real engineers review every line of code you write</h2>
-            <p className="text-lg leading-relaxed mb-10" style={{ color: "var(--text-secondary)" }}>
+            <div className="badge badge-dark mb-6">Mentorship-first</div>
+            <h2 className="mb-6" style={{ color: "var(--ink)" }}>
+              Real engineers review every line of code you write
+            </h2>
+            <p className="text-lg leading-relaxed mb-10" style={{ color: "var(--ink-mid)" }}>
               Your internship isn&apos;t a video course. Each project is reviewed by
               working engineers with production experience. You get rubric-graded
               feedback, revision rounds, and an approval before certification.
@@ -364,6 +429,11 @@ export default async function HomePage() {
             <div className="flex flex-wrap gap-4">
               <Link href="/internships" className="btn btn-primary btn-lg">
                 Start your internship
+                <span className="arrow-pill" aria-hidden="true">
+                  <svg width="11" height="11" fill="none" stroke="#111" strokeWidth="2.5" viewBox="0 0 24 24">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                  </svg>
+                </span>
               </Link>
               <a href="tel:9034524029" className="btn btn-secondary btn-lg">
                 Call +91 9034524029
@@ -374,11 +444,11 @@ export default async function HomePage() {
       </section>
 
       {/* ── BLOG ──────────────────────────────────────────────────── */}
-      <section className="section-pad bg-[#080E1A]">
+      <section className="section-pad" style={{ background: "var(--surface-base)" }}>
         <div className="wrap">
           <div className="flex items-end justify-between mb-12">
             <div>
-              <div className="badge badge-indigo mb-4">Insights</div>
+              <div className="badge badge-sky mb-4">Insights</div>
               <h2>Latest from the engineering desk</h2>
             </div>
             <Link href="/blog" className="hidden md:flex btn btn-secondary btn-sm">
@@ -390,22 +460,22 @@ export default async function HomePage() {
             {blogPosts.map((post) => (
               <article key={post.slug} className="card p-7 group">
                 <div className="flex items-center gap-3 mb-5">
-                  <span className="badge badge-cyan text-xs">{post.tag}</span>
-                  <span className="text-xs" style={{ color: "var(--text-muted)" }}>{post.date}</span>
-                  <span className="text-xs" style={{ color: "var(--text-muted)" }}>·</span>
-                  <span className="text-xs" style={{ color: "var(--text-muted)" }}>{post.author}</span>
+                  <span className={`badge ${post.chip} text-xs`}>{post.tag}</span>
+                  <span className="text-xs font-semibold" style={{ color: "var(--ink-muted)" }}>{post.date}</span>
+                  <span style={{ color: "var(--ink-muted)" }}>·</span>
+                  <span className="text-xs" style={{ color: "var(--ink-muted)" }}>{post.author}</span>
                 </div>
-                <h3 className="font-semibold mb-3 group-hover:text-cyan-400 transition-colors leading-snug">
+                <h3 className="font-black mb-3 leading-snug transition-colors group-hover:opacity-70">
                   <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                 </h3>
                 <p className="text-sm leading-relaxed line-clamp-3">{post.excerpt}</p>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium transition-colors"
-                  style={{ color: "var(--accent)" }}
+                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold transition-colors"
+                  style={{ color: "var(--ink)" }}
                 >
                   Read more
-                  <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                     <path d="M5 12h14M12 5l7 7-7 7" />
                   </svg>
                 </Link>
@@ -420,12 +490,27 @@ export default async function HomePage() {
       </section>
 
       {/* ── FINAL CTA ─────────────────────────────────────────────── */}
-      <section className="section-pad relative">
-        <div className="absolute inset-0 bg-grid opacity-25" />
-        <div className="wrap relative text-center">
+      <section className="section-pad relative overflow-hidden" style={{ background: "var(--surface-section)" }}>
+        <Blob
+          color="var(--yellow)"
+          className="absolute w-80 h-80 opacity-60"
+          style={{ bottom: "-20%", right: "-10%" }}
+        />
+        <div className="wrap relative z-10 text-center">
           <h2 className="mb-4">
             Ready to build something{" "}
-            <span style={{ color: "var(--accent)" }}>real</span>?
+            <span
+              style={{
+                background: "var(--ink)",
+                color: "#fff",
+                borderRadius: "8px",
+                padding: "2px 10px",
+                display: "inline",
+              }}
+            >
+              real
+            </span>
+            ?
           </h2>
           <p className="text-lg max-w-xl mx-auto mb-10">
             Join the next cohort. Build production systems. Earn a verifiable
@@ -434,6 +519,11 @@ export default async function HomePage() {
           <div className="flex flex-wrap gap-4 justify-center">
             <Link href="/register" className="btn btn-primary btn-lg">
               Create account
+              <span className="arrow-pill" aria-hidden="true">
+                <svg width="11" height="11" fill="none" stroke="#111" strokeWidth="2.5" viewBox="0 0 24 24">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </span>
             </Link>
             <Link href="/contact" className="btn btn-secondary btn-lg">
               Talk to our team
@@ -445,6 +535,24 @@ export default async function HomePage() {
   );
 }
 
+/* ── Blob — organic pastel shape ─────────────────────────── */
+function Blob({ color, className, style }: { color: string; className?: string; style?: React.CSSProperties }) {
+  return (
+    <svg
+      viewBox="0 0 200 200"
+      className={className}
+      style={{ ...style, fill: color, pointerEvents: "none" }}
+      aria-hidden="true"
+    >
+      <path
+        transform="translate(100 100)"
+        d="M42.7,-61.4C55.5,-54.4,66.3,-42.4,70.9,-28.3C75.5,-14.2,73.9,2.1,68.4,16.7C63,31.3,53.7,44.1,42.1,53.4C30.6,62.7,16.7,68.5,0.4,68.1C-16,67.7,-32,61.1,-44.6,51.5C-57.2,41.9,-66.4,29.4,-70.4,15C-74.4,0.6,-73.1,-15.7,-65.9,-28.9C-58.7,-42.1,-45.5,-52.1,-31.7,-58.8C-17.9,-65.5,-3.4,-68.9,8.9,-67.4C21.2,-65.9,29.9,-68.5,42.7,-61.4Z"
+      />
+    </svg>
+  );
+}
+
+/* ── Hero terminal code preview ──────────────────────────── */
 function HeroTerminal() {
   const code = `import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
@@ -473,7 +581,7 @@ export async function POST(req: Request) {
 }`;
 
   return (
-    <div className="terminal">
+    <div className="terminal" style={{ maxWidth: "520px", marginLeft: "auto" }}>
       <div className="terminal-header">
         <div className="terminal-dots">
           <span style={{ background: "#FF5F57" }} />

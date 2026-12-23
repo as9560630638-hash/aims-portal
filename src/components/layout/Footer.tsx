@@ -25,10 +25,10 @@ const footerLinks = {
 
 export default function Footer() {
   return (
-    <footer className="bg-[#050A14] border-t border-white/[0.05]">
+    <footer style={{ background: "var(--surface-section)", borderTop: "1.5px solid var(--border)" }}>
       <div className="wrap py-14">
         {/* Top section */}
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-10 pb-12 border-b border-white/[0.06]">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-10 pb-12 border-b" style={{ borderColor: "var(--border)" }}>
           {/* Brand */}
           <div className="md:col-span-2">
             <Link href="/" className="flex items-center gap-2.5 mb-5">
@@ -40,16 +40,17 @@ export default function Footer() {
                   className="object-contain"
                 />
               </div>
-              <span className="font-bold text-white tracking-tight">AIMS Portal</span>
+              <span className="font-black tracking-tight" style={{ color: "var(--ink)" }}>AIMS Portal</span>
             </Link>
-            <p className="text-sm text-slate-500 leading-relaxed max-w-sm">
+            <p className="text-sm leading-relaxed max-w-sm" style={{ color: "var(--ink-muted)" }}>
               Anand Info Media Solutions Pvt Ltd — Engineering Studio & Internship Academy.
               We build production engineers, not just graduates.
             </p>
             <div className="mt-6 space-y-2">
               <a
                 href="tel:9034524029"
-                className="flex items-center gap-2 text-sm text-slate-500 hover:text-cyan-400 transition-colors"
+                className="flex items-center gap-2 text-sm transition-colors"
+                style={{ color: "var(--ink-muted)" }}
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
@@ -58,7 +59,8 @@ export default function Footer() {
               </a>
               <a
                 href="mailto:info@anandinfomedia.com"
-                className="flex items-center gap-2 text-sm text-slate-500 hover:text-cyan-400 transition-colors"
+                className="flex items-center gap-2 text-sm transition-colors"
+                style={{ color: "var(--ink-muted)" }}
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
@@ -72,7 +74,10 @@ export default function Footer() {
           {/* Links */}
           {Object.entries(footerLinks).map(([heading, links]) => (
             <div key={heading}>
-              <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-4">
+              <h3
+                className="text-xs font-bold mb-4"
+                style={{ color: "var(--ink)", letterSpacing: "0" }}
+              >
                 {heading}
               </h3>
               <ul className="space-y-2.5">
@@ -80,7 +85,8 @@ export default function Footer() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm text-slate-500 hover:text-slate-200 transition-colors"
+                      className="text-sm transition-colors"
+                      style={{ color: "var(--ink-muted)" }}
                     >
                       {link.label}
                     </Link>
@@ -93,15 +99,15 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-slate-600">
+          <p className="text-xs" style={{ color: "var(--ink-muted)" }}>
             © 2026 Anand Info Media Solutions Pvt Ltd. All Rights Reserved.
           </p>
           <div className="flex items-center gap-4">
-            <Link href="/admin" className="text-xs text-slate-700 hover:text-slate-500 transition-colors">
+            <Link href="/admin" className="text-xs transition-colors" style={{ color: "var(--ink-muted)" }}>
               Admin Login
             </Link>
-            <span className="w-1 h-1 rounded-full bg-slate-700" />
-            <Link href="/verify" className="text-xs text-slate-700 hover:text-slate-500 transition-colors">
+            <span className="w-1 h-1 rounded-full" style={{ background: "var(--border-raised)" }} />
+            <Link href="/verify" className="text-xs transition-colors" style={{ color: "var(--ink-muted)" }}>
               Verify Certificate
             </Link>
           </div>

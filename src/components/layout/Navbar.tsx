@@ -44,16 +44,23 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-[#0B1120]/90 backdrop-blur-xl border-b border-white/[0.06] shadow-lg"
-          : "bg-transparent"
-      }`}
+      style={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 50,
+        transition: "all 0.3s ease",
+        background: scrolled ? "rgba(255,255,255,0.95)" : "transparent",
+        backdropFilter: scrolled ? "blur(16px)" : "none",
+        borderBottom: scrolled ? "1.5px solid rgba(0,0,0,0.07)" : "none",
+        boxShadow: scrolled ? "0 2px 12px rgba(0,0,0,0.06)" : "none",
+      }}
     >
       <div className="wrap">
-        <nav className="flex items-center justify-between h-16 md:h-18" aria-label="Main navigation">
+        <nav className="flex items-center justify-between" style={{ height: "64px" }} aria-label="Main navigation">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
+          <Link href="/" className="flex items-center gap-2.5 shrink-0">
             <div className="relative w-9 h-9">
               <Image
                 src="/assets/img/aims-logo-transparent.png"
@@ -64,8 +71,8 @@ export default function Navbar() {
               />
             </div>
             <div className="leading-none">
-              <span className="font-bold text-white text-[0.9375rem] tracking-tight">AIMS</span>
-              <span className="hidden sm:block text-[0.6875rem] text-[#64748B] font-medium -mt-0.5">
+              <span className="font-black text-[0.9375rem] tracking-tight" style={{ color: "var(--ink)" }}>AIMS</span>
+              <span className="hidden sm:block text-[0.6875rem] font-medium -mt-0.5" style={{ color: "var(--ink-muted)" }}>
                 Engineering Studio
               </span>
             </div>
@@ -77,11 +84,11 @@ export default function Navbar() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className={`px-3.5 py-2 rounded-lg text-[0.9rem] font-medium transition-colors duration-150 ${
-                    isActive(link.href)
-                      ? "text-cyan-400 bg-cyan-500/10"
-                      : "text-slate-400 hover:text-white hover:bg-white/[0.06]"
-                  }`}
+                  className="px-3.5 py-2 rounded-full text-[0.9rem] font-semibold transition-all duration-150"
+                  style={{
+                    color: isActive(link.href) ? "var(--ink)" : "var(--ink-mid)",
+                    background: isActive(link.href) ? "var(--yellow)" : "transparent",
+                  }}
                 >
                   {link.label}
                 </Link>
@@ -95,24 +102,27 @@ export default function Navbar() {
               <>
                 <Link
                   href={user.role === "ADMIN" ? "/admin" : "/dashboard"}
-                  className="text-sm text-slate-300 hover:text-white font-medium transition-colors"
+                  className="text-sm font-semibold transition-colors"
+                  style={{ color: "var(--ink-mid)" }}
                 >
                   {user.role === "ADMIN" ? "Admin Panel" : "Dashboard"}
                 </Link>
-                <button
-                  onClick={handleLogout}
-                  className="btn btn-secondary btn-sm"
-                >
+                <button onClick={handleLogout} className="btn btn-secondary btn-sm">
                   Sign out
                 </button>
               </>
             ) : (
               <>
-                <Link href="/login" className="text-sm text-slate-400 hover:text-white font-medium transition-colors">
+                <Link href="/login" className="text-sm font-semibold transition-colors" style={{ color: "var(--ink-mid)" }}>
                   Sign in
                 </Link>
                 <Link href="/internships" className="btn btn-primary btn-sm">
                   Enroll Now
+                  <span className="arrow-pill" aria-hidden="true">
+                    <svg width="10" height="10" fill="none" stroke="#111" strokeWidth="2.5" viewBox="0 0 24 24">
+                      <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                  </span>
                 </Link>
               </>
             )}
@@ -120,7 +130,8 @@ export default function Navbar() {
 
           {/* Mobile menu button */}
           <button
-            className="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.06] transition-colors"
+            className="md:hidden p-2 rounded-full transition-colors"
+            style={{ color: "var(--ink)", background: menuOpen ? "var(--surface-section)" : "transparent" }}
             onClick={() => setMenuOpen(!menuOpen)}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -145,18 +156,21 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden bg-[#0B1120]/95 backdrop-blur-xl border-t border-white/[0.06]">
+        <div
+          className="md:hidden border-t"
+          style={{ background: "rgba(255,255,255,0.97)", backdropFilter: "blur(16px)", borderColor: "var(--border)" }}
+        >
           <div className="wrap py-4 flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className={`px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
-                  isActive(link.href)
-                    ? "text-cyan-400 bg-cyan-500/10"
-                    : "text-slate-400 hover:text-white hover:bg-white/[0.06]"
-                }`}
+                className="px-4 py-3 rounded-xl text-sm font-semibold transition-colors"
+                style={{
+                  color: isActive(link.href) ? "var(--ink)" : "var(--ink-mid)",
+                  background: isActive(link.href) ? "var(--yellow)" : "transparent",
+                }}
               >
                 {link.label}
               </Link>
@@ -167,24 +181,36 @@ export default function Navbar() {
                 <Link
                   href={user.role === "ADMIN" ? "/admin" : "/dashboard"}
                   onClick={() => setMenuOpen(false)}
-                  className="px-4 py-3 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-white/[0.06] transition-colors"
+                  className="px-4 py-3 rounded-xl text-sm font-semibold transition-colors"
+                  style={{ color: "var(--ink-mid)" }}
                 >
                   {user.role === "ADMIN" ? "Admin Panel" : "My Dashboard"}
                 </Link>
                 <button
                   onClick={() => { handleLogout(); setMenuOpen(false); }}
-                  className="px-4 py-3 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-white/[0.06] transition-colors text-left"
+                  className="px-4 py-3 rounded-xl text-sm font-semibold text-left transition-colors"
+                  style={{ color: "var(--ink-mid)" }}
                 >
                   Sign out
                 </button>
               </>
             ) : (
               <>
-                <Link href="/login" onClick={() => setMenuOpen(false)} className="px-4 py-3 rounded-lg text-sm font-medium text-slate-400 hover:text-white hover:bg-white/[0.06] transition-colors">
+                <Link
+                  href="/login"
+                  onClick={() => setMenuOpen(false)}
+                  className="px-4 py-3 rounded-xl text-sm font-semibold transition-colors"
+                  style={{ color: "var(--ink-mid)" }}
+                >
                   Sign in
                 </Link>
                 <Link href="/internships" onClick={() => setMenuOpen(false)} className="btn btn-primary w-full justify-center mt-1">
                   Enroll Now
+                  <span className="arrow-pill" aria-hidden="true">
+                    <svg width="10" height="10" fill="none" stroke="#111" strokeWidth="2.5" viewBox="0 0 24 24">
+                      <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                  </span>
                 </Link>
               </>
             )}

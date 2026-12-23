@@ -43,31 +43,27 @@ export default async function AdminPage() {
   });
 
   return (
-    <div className="pt-20 pb-16 min-h-screen bg-[#080E1A]">
+    <div className="pt-20 pb-16 min-h-screen" style={{ background: "var(--surface-base)" }}>
       <div className="wrap py-8">
         <div className="mb-8">
-          <div className="badge badge-indigo mb-3">Admin Panel</div>
-          <h1 className="text-white text-2xl font-bold">AIMS Portal Admin</h1>
-          <p className="text-slate-400 text-sm">Anand Info Media Solutions Pvt Ltd</p>
+          <div className="badge badge-sky mb-3">Admin Panel</div>
+          <h1 className="text-2xl font-black">AIMS Portal Admin</h1>
+          <p className="text-sm" style={{ color: "var(--ink-muted)" }}>Anand Info Media Solutions Pvt Ltd</p>
         </div>
 
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-10">
           {[
-            { label: "Students", value: studentCount, color: "cyan" },
-            { label: "Active enrollments", value: activeEnrollments, color: "green" },
-            { label: "Pending reviews", value: pendingSubmissions, color: "amber" },
-            { label: "New inquiries", value: newInquiries, color: "indigo" },
-            { label: "Revenue (₹)", value: `${((totalRevenue._sum.amountInr ?? 0) / 1000).toFixed(0)}K`, color: "cyan" },
-            { label: "Certificates", value: certCount, color: "amber" },
+            { label: "Students", value: studentCount, bg: "var(--mint)" },
+            { label: "Active enrollments", value: activeEnrollments, bg: "var(--sky)" },
+            { label: "Pending reviews", value: pendingSubmissions, bg: "var(--yellow)" },
+            { label: "New inquiries", value: newInquiries, bg: "var(--pink)" },
+            { label: "Revenue (₹)", value: `${((totalRevenue._sum.amountInr ?? 0) / 1000).toFixed(0)}K`, bg: "var(--mint)" },
+            { label: "Certificates", value: certCount, bg: "var(--yellow)" },
           ].map((s) => (
             <div key={s.label} className="card p-4 text-center">
-              <div className={`text-2xl font-bold mb-1 ${
-                s.color === "cyan" ? "text-cyan-400" :
-                s.color === "green" ? "text-green-400" :
-                s.color === "amber" ? "text-amber-400" : "text-indigo-400"
-              }`}>{s.value}</div>
-              <div className="text-xs text-slate-500">{s.label}</div>
+              <div className="text-2xl font-black mb-1" style={{ color: "var(--ink)" }}>{s.value}</div>
+              <div className="text-xs font-semibold" style={{ color: "var(--ink-muted)" }}>{s.label}</div>
             </div>
           ))}
         </div>
@@ -121,12 +117,12 @@ export default async function AdminPage() {
               ),
             },
           ].map((l) => (
-            <Link key={l.href} href={l.href} className="card p-5 group" style={{ "--hover-border": "rgba(6,182,212,0.2)" } as React.CSSProperties}>
-              <div className="w-9 h-9 rounded-lg flex items-center justify-center mb-4" style={{ background: "var(--accent-muted)", color: "var(--accent)" }}>
+            <Link key={l.href} href={l.href} className="card p-5 group">
+              <div className="w-9 h-9 rounded-xl flex items-center justify-center mb-4" style={{ background: "var(--surface-section)", color: "var(--ink)" }}>
                 {l.icon}
               </div>
-              <div className="text-sm font-semibold mb-1 group-hover:text-cyan-400 transition-colors" style={{ color: "var(--text-primary)" }}>{l.label}</div>
-              <div className="text-xs" style={{ color: "var(--text-muted)" }}>{l.desc}</div>
+              <div className="text-sm font-bold mb-1 group-hover:opacity-70 transition-opacity" style={{ color: "var(--ink)" }}>{l.label}</div>
+              <div className="text-xs" style={{ color: "var(--ink-muted)" }}>{l.desc}</div>
             </Link>
           ))}
         </div>
@@ -136,25 +132,25 @@ export default async function AdminPage() {
           {/* Pending submissions */}
           <div>
             <div className="flex items-center justify-between mb-5">
-              <h2 className="text-white font-semibold">Projects awaiting review</h2>
-              <Link href="/admin/submissions" className="text-xs text-cyan-400 hover:text-cyan-300 transition-colors">
+              <h2 className="font-bold text-base">Projects awaiting review</h2>
+              <Link href="/admin/submissions" className="text-xs font-bold transition-colors" style={{ color: "var(--ink-mid)" }}>
                 View all →
               </Link>
             </div>
             {recentSubmissions.length === 0 ? (
-              <div className="card p-6 text-center text-slate-500 text-sm">No pending reviews</div>
+              <div className="card p-6 text-center text-sm" style={{ color: "var(--ink-muted)" }}>No pending reviews</div>
             ) : (
               <div className="space-y-3">
                 {recentSubmissions.map((s) => (
                   <div key={s.id} className="card p-4">
                     <div className="flex items-start justify-between mb-2">
                       <div>
-                        <div className="text-white text-sm font-medium">{s.user.name}</div>
-                        <div className="text-xs text-slate-500">{s.requirement.program.trackName}</div>
+                        <div className="text-sm font-bold" style={{ color: "var(--ink)" }}>{s.user.name}</div>
+                        <div className="text-xs" style={{ color: "var(--ink-muted)" }}>{s.requirement.program.trackName}</div>
                       </div>
-                      <span className="badge badge-indigo text-xs">Review</span>
+                      <span className="badge badge-sky text-xs">Review</span>
                     </div>
-                    <p className="text-xs text-slate-400 mb-3">{s.requirement.title}</p>
+                    <p className="text-xs mb-3" style={{ color: "var(--ink-mid)" }}>{s.requirement.title}</p>
                     <Link href={`/admin/submissions?id=${s.id}`} className="btn btn-secondary btn-sm w-full justify-center text-xs">
                       Review submission
                     </Link>
@@ -167,24 +163,24 @@ export default async function AdminPage() {
           {/* New inquiries */}
           <div>
             <div className="flex items-center justify-between mb-5">
-              <h2 className="text-white font-semibold">New inquiries</h2>
-              <Link href="/admin/inquiries" className="text-xs text-cyan-400 hover:text-cyan-300 transition-colors">
+              <h2 className="font-bold text-base">New inquiries</h2>
+              <Link href="/admin/inquiries" className="text-xs font-bold transition-colors" style={{ color: "var(--ink-mid)" }}>
                 View all →
               </Link>
             </div>
             {recentInquiries.length === 0 ? (
-              <div className="card p-6 text-center text-slate-500 text-sm">No new inquiries</div>
+              <div className="card p-6 text-center text-sm" style={{ color: "var(--ink-muted)" }}>No new inquiries</div>
             ) : (
               <div className="space-y-3">
                 {recentInquiries.map((inq) => (
                   <div key={inq.id} className="card p-4">
                     <div className="flex items-start justify-between mb-1">
-                      <div className="text-white text-sm font-medium">{inq.name}</div>
-                      <span className="badge badge-cyan text-xs">New</span>
+                      <div className="text-sm font-bold" style={{ color: "var(--ink)" }}>{inq.name}</div>
+                      <span className="badge badge-mint text-xs">New</span>
                     </div>
-                    <div className="text-xs text-slate-500 mb-1">{inq.email} · {inq.phone}</div>
-                    {inq.subject && <div className="text-xs text-slate-400 mb-1">{inq.subject}</div>}
-                    <p className="text-xs text-slate-500 line-clamp-2">{inq.message}</p>
+                    <div className="text-xs mb-1" style={{ color: "var(--ink-muted)" }}>{inq.email} · {inq.phone}</div>
+                    {inq.subject && <div className="text-xs mb-1" style={{ color: "var(--ink-mid)" }}>{inq.subject}</div>}
+                    <p className="text-xs line-clamp-2" style={{ color: "var(--ink-muted)" }}>{inq.message}</p>
                   </div>
                 ))}
               </div>
