@@ -466,6 +466,56 @@ code:not(pre code) {
   }
 }
 
+/* ── Hero entrance animations ────────────────────────────── */
+@keyframes heroSlide {
+  from { opacity: 0; transform: translateY(36px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-in {
+  animation: heroSlide 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-in-1 { animation-delay: 0.05s; }
+.hero-in-2 { animation-delay: 0.18s; }
+.hero-in-3 { animation-delay: 0.32s; }
+.hero-in-4 { animation-delay: 0.46s; }
+.hero-in-5 { animation-delay: 0.6s; }
+
+/* ── Blob float (uses separate translate — doesn't fight transform: rotate) */
+@keyframes blobFloat {
+  0%, 100% { translate: 0 0; }
+  50%       { translate: 0 -22px; }
+}
+.blob-float   { animation: blobFloat 11s ease-in-out infinite; }
+.blob-float-2 { animation: blobFloat 15s ease-in-out infinite; animation-delay: -6s; }
+
+/* ── Stat number counter fade-in ─────────────────────────── */
+@keyframes numIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.9); }
+  to   { opacity: 1; transform: none; }
+}
+.stat-num {
+  animation: numIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ── Hover lift for cards ────────────────────────────────── */
+.card-lift {
+  transition: transform var(--base) var(--ease), box-shadow var(--base) var(--ease), border-color var(--base) var(--ease);
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ── Section divider line ────────────────────────────────── */
+.section-rule {
+  width: 48px;
+  height: 3px;
+  border-radius: var(--radius-full);
+  background: var(--yellow);
+  margin-bottom: 1rem;
+}
+
 /* ── Syntax highlighting (highlight.js) ─────────────────── */
 .hljs { color: #c8d6e5; }
 .hljs-keyword { color: #89b4fa; font-weight: 500; }
