@@ -1,11 +1,12 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { COMPANY, ABOUT_STATS } from "@/lib/companyStats";
 
 export const metadata: Metadata = {
-  title: "About Us — Anand Info Media Solutions Pvt Ltd",
+  title: "About AIMS — Anand Info Media Solutions Pvt Ltd · Est. 2012",
   description:
-    "Founded to democratize enterprise-grade AI and web deployment. AIMS helps startups and enterprises scale with modern full-stack engineering and predictive AI.",
+    "Incorporated August 2012 (CIN U72400HR2012PTC046859). Enterprise AI, cloud, and web development studio in Haryana & Delhi-NCR. Training the next generation of production engineers.",
 };
 
 const pillars = [
@@ -17,6 +18,7 @@ const pillars = [
     ),
     title: "Enterprise AI & LLM Integration",
     desc: "Custom language models, predictive analytics, and autonomous agent workflows.",
+    accent: "var(--sky)",
   },
   {
     icon: (
@@ -24,8 +26,9 @@ const pillars = [
         <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
       </svg>
     ),
-    title: "99.9% Uptime Cloud Deployment",
+    title: "99.99% Uptime Cloud Deployment",
     desc: "Zero-downtime CI/CD pipelines, Kubernetes orchestration, and global CDN delivery.",
+    accent: "var(--mint)",
   },
   {
     icon: (
@@ -35,6 +38,7 @@ const pillars = [
     ),
     title: "Scalable Full-Stack Architecture",
     desc: "Next.js, TypeScript, Prisma, PostgreSQL — production systems designed for growth.",
+    accent: "var(--yellow)",
   },
   {
     icon: (
@@ -44,84 +48,206 @@ const pillars = [
     ),
     title: "24/7 Dedicated Technical Support",
     desc: "Direct engineering desk access — real engineers, not scripts.",
+    accent: "var(--pink)",
   },
+];
+
+const directors = [
+  { name: "Jyotish Khanna", role: "Founder & Managing Director" },
+  { name: "Chirag Maidan", role: "Director" },
+  { name: "Yudhishter Kumar", role: "Director" },
 ];
 
 export default function AboutPage() {
   return (
     <>
       {/* Hero */}
-      <section className="pt-28 pb-16 bg-mesh relative overflow-hidden">
-        <div className="absolute inset-0 bg-grid opacity-50" />
+      <section className="pt-28 pb-16 relative overflow-hidden" style={{ background: "var(--surface-base)" }}>
+        <div className="absolute inset-0 bg-grid" style={{ opacity: 0.4 }} />
+        {/* Blob decoration */}
+        <svg viewBox="0 0 200 200" className="absolute w-96 h-96 opacity-50 pointer-events-none"
+          style={{ top: "-5%", right: "-8%", fill: "var(--yellow)" }} aria-hidden="true">
+          <path transform="translate(100 100)"
+            d="M42.7,-61.4C55.5,-54.4,66.3,-42.4,70.9,-28.3C75.5,-14.2,73.9,2.1,68.4,16.7C63,31.3,53.7,44.1,42.1,53.4C30.6,62.7,16.7,68.5,0.4,68.1C-16,67.7,-32,61.1,-44.6,51.5C-57.2,41.9,-66.4,29.4,-70.4,15C-74.4,0.6,-73.1,-15.7,-65.9,-28.9C-58.7,-42.1,-45.5,-52.1,-31.7,-58.8C-17.9,-65.5,-3.4,-68.9,8.9,-67.4C21.2,-65.9,29.9,-68.5,42.7,-61.4Z" />
+        </svg>
         <div className="wrap relative">
-          <div className="badge badge-cyan mb-5">About AIMS</div>
-          <h1 className="text-white max-w-3xl mb-5">
-            Innovating the digital landscape with{" "}
-            <span className="text-gradient">AI & cloud excellence</span>
+          <div className="badge badge-sky mb-5">About AIMS</div>
+          <h1 className="max-w-3xl mb-5" style={{ color: "var(--ink)" }}>
+            India&apos;s engineering studio,{" "}
+            <span style={{ background: "var(--yellow)", borderRadius: "10px", padding: "2px 12px" }}>
+              building since 2012
+            </span>
           </h1>
-          <p className="text-slate-400 text-lg max-w-2xl">
-            About Anand Info Media Solutions Pvt Ltd — Innovating the Digital
-            Landscape with AI & Cloud Excellence.
+          <p className="text-lg max-w-2xl mb-6" style={{ color: "var(--ink-mid)" }}>
+            {COMPANY.legalName} — incorporated {COMPANY.incorporationDate} in {COMPANY.location}.
+            Enterprise AI, cloud infrastructure, and full-stack products. Now training the
+            engineers who build them.
           </p>
+          {/* CIN trust pill */}
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border"
+            style={{ background: "var(--surface-raised)", borderColor: "var(--border)", boxShadow: "var(--shadow-sm)" }}>
+            <span className="w-2 h-2 rounded-full" style={{ background: "var(--mint-mid, #3DD9A0)" }} />
+            <span className="text-xs font-bold" style={{ color: "var(--ink-mid)" }}>
+              MCA Verified · CIN: {COMPANY.cin}
+            </span>
+          </div>
+        </div>
+      </section>
+
+      {/* Heritage stats */}
+      <section className="section-pad" style={{ background: "var(--surface-section)" }}>
+        <div className="wrap">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {ABOUT_STATS.map((s) => (
+              <div key={s.label} className="card p-6 text-center">
+                <div className="text-3xl font-black mb-1" style={{ color: "var(--ink)" }}>{s.value}</div>
+                <div className="text-sm font-bold mb-1" style={{ color: "var(--ink)" }}>{s.label}</div>
+                <div className="text-xs font-semibold" style={{ color: "var(--ink-muted)" }}>{s.sub}</div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Who we are */}
-      <section className="section-pad bg-[#080E1A]">
+      <section className="section-pad" style={{ background: "var(--surface-base)" }}>
         <div className="wrap">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-white mb-6">Who we are</h2>
-              <p className="text-slate-300 leading-relaxed mb-5">
+              <div className="badge badge-mint mb-5">Our Story</div>
+              <h2 className="mb-6" style={{ color: "var(--ink)" }}>Who we are</h2>
+              <p className="leading-relaxed mb-5" style={{ color: "var(--ink-mid)" }}>
                 Founded with a vision to democratize enterprise-grade AI and seamless
-                web deployment, Anand Info Media Solutions Pvt Ltd has helped startups
-                and established enterprises scale securely. Our core strength lies in
-                combining modern full-stack engineering with predictive AI models.
+                web deployment, {COMPANY.shortName} has helped startups
+                and established enterprises scale securely since {COMPANY.incorporationYear}. Our core
+                strength lies in combining modern full-stack engineering with predictive
+                AI models.
               </p>
-              <p className="text-slate-400 leading-relaxed mb-8">
-                Today, we run two parallel operations: our enterprise engineering
+              <p className="leading-relaxed mb-8" style={{ color: "var(--ink-mid)" }}>
+                Today we run two parallel operations: our enterprise engineering
                 practice (delivering AI integrations, cloud deployments, and full-stack
                 products to clients) and our internship academy — where we train the
-                next generation of production engineers using the same systems we build
-                in production.
+                next generation of production engineers using the same systems we build.
               </p>
-              <div className="p-5 bg-cyan-500/5 border border-cyan-500/15 rounded-xl">
-                <p className="text-cyan-300 text-sm leading-relaxed">
-                  <strong>Engineering desk:</strong> Need a custom AI or Cloud consultation?
+              {/* Contact highlight */}
+              <div className="p-5 rounded-xl border-l-4"
+                style={{ background: "var(--surface-section)", borderLeftColor: "var(--mint)" }}>
+                <p className="text-sm leading-relaxed" style={{ color: "var(--ink-mid)" }}>
+                  <strong style={{ color: "var(--ink)" }}>Engineering desk:</strong> Need a custom AI or cloud consultation?
                   Call us directly at{" "}
-                  <a href="tel:9034524029" className="font-mono font-semibold text-cyan-400 hover:text-cyan-300">
-                    +91 9034524029
+                  <a href={`tel:${COMPANY.phone.replace(/\D/g, "")}`}
+                    className="font-mono font-bold transition-opacity hover:opacity-70"
+                    style={{ color: "var(--ink)" }}>
+                    {COMPANY.phone}
                   </a>
                 </p>
               </div>
             </div>
-            <div className="relative h-72 lg:h-auto rounded-xl overflow-hidden">
+            <div className="relative h-72 lg:h-96 rounded-2xl overflow-hidden">
               <Image
                 src="/assets/img/mentorship-studio.webp"
                 alt="AIMS engineering team"
                 fill
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#080E1A]/60 to-transparent" />
+              <div className="absolute inset-0"
+                style={{ background: "linear-gradient(to top, rgba(247,244,240,0.6) 0%, transparent 60%)" }} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Company heritage — founding & directors */}
+      <section className="section-pad" style={{ background: "var(--surface-section)" }}>
+        <div className="wrap">
+          <div className="grid lg:grid-cols-2 gap-12">
+            {/* Founding timeline */}
+            <div>
+              <div className="badge badge-yellow mb-5">Company Heritage</div>
+              <h2 className="mb-6" style={{ color: "var(--ink)" }}>Rooted in Haryana since 2012</h2>
+              <div className="space-y-4">
+                {[
+                  { year: "2012", event: "Incorporated as Anand Info Media Solutions Pvt Ltd", detail: `Registration No. ${COMPANY.registrationNo} · ${COMPANY.incorporationDate}` },
+                  { year: "2015", event: "First enterprise cloud deployment", detail: "Load-balanced infrastructure serving 50K+ daily users" },
+                  { year: "2019", event: "AI division launched", detail: "NLP and predictive analytics for FinTech clients" },
+                  { year: "2023", event: "Internship academy opened", detail: "Web Development & AI/ML tracks — production-grade curriculum" },
+                  { year: "2026", event: "14+ years · still building", detail: `${COMPANY.location}` },
+                ].map((item, i) => (
+                  <div key={i} className="flex gap-4">
+                    <div className="flex flex-col items-center">
+                      <div className="w-9 h-9 rounded-full flex items-center justify-center font-black text-xs flex-shrink-0"
+                        style={{ background: "var(--yellow)", color: "var(--ink)" }}>
+                        {item.year.slice(2)}
+                      </div>
+                      {i < 4 && <div className="w-px flex-1 mt-1" style={{ background: "var(--border)" }} />}
+                    </div>
+                    <div className="pb-4">
+                      <div className="font-bold text-sm mb-0.5" style={{ color: "var(--ink)" }}>{item.event}</div>
+                      <div className="text-xs" style={{ color: "var(--ink-muted)" }}>{item.detail}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Directors */}
+            <div>
+              <div className="badge badge-pink mb-5">Leadership</div>
+              <h2 className="mb-6" style={{ color: "var(--ink)" }}>The team behind AIMS</h2>
+              <div className="space-y-4 mb-8">
+                {directors.map((d) => (
+                  <div key={d.name} className="card p-5 flex items-center gap-4">
+                    <div className="w-11 h-11 rounded-full flex items-center justify-center font-black text-sm flex-shrink-0"
+                      style={{ background: "var(--surface-section)", color: "var(--ink)" }}>
+                      {d.name.charAt(0)}
+                    </div>
+                    <div>
+                      <div className="font-bold text-sm" style={{ color: "var(--ink)" }}>{d.name}</div>
+                      <div className="text-xs font-semibold" style={{ color: "var(--ink-muted)" }}>{d.role}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              {/* Verifiable registration */}
+              <div className="card p-5">
+                <div className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: "var(--ink-muted)" }}>
+                  Company Registration
+                </div>
+                <dl className="space-y-2">
+                  {[
+                    { label: "Legal Name", value: COMPANY.legalName },
+                    { label: "CIN", value: COMPANY.cin },
+                    { label: "Incorporated", value: COMPANY.incorporationDate },
+                    { label: "Location", value: COMPANY.location },
+                  ].map((row) => (
+                    <div key={row.label} className="flex gap-2 text-xs">
+                      <dt className="font-semibold flex-shrink-0 w-24" style={{ color: "var(--ink-muted)" }}>{row.label}</dt>
+                      <dd className="font-mono" style={{ color: "var(--ink)" }}>{row.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Why choose us */}
-      <section className="section-pad">
+      <section className="section-pad" style={{ background: "var(--surface-base)" }}>
         <div className="wrap">
           <div className="text-center mb-12">
-            <h2 className="text-white">Why choose AIMS</h2>
+            <div className="badge badge-sky mb-4">What we do</div>
+            <h2 style={{ color: "var(--ink)" }}>Why choose AIMS</h2>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {pillars.map((p) => (
-              <div key={p.title} className="card p-6 text-center">
-                <div className="w-11 h-11 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center mx-auto mb-4">
+              <div key={p.title} className="card p-6 text-center" style={{ borderTopWidth: "3px", borderTopColor: p.accent }}>
+                <div className="w-11 h-11 rounded-2xl flex items-center justify-center mx-auto mb-4"
+                  style={{ background: "var(--surface-section)", color: "var(--ink)" }}>
                   {p.icon}
                 </div>
-                <h3 className="text-white font-semibold mb-2 text-sm">{p.title}</h3>
-                <p className="text-slate-400 text-xs leading-relaxed">{p.desc}</p>
+                <h3 className="font-bold mb-2 text-sm leading-snug" style={{ color: "var(--ink)" }}>{p.title}</h3>
+                <p className="text-xs leading-relaxed" style={{ color: "var(--ink-muted)" }}>{p.desc}</p>
               </div>
             ))}
           </div>
@@ -129,17 +255,28 @@ export default function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="section-pad bg-mesh relative">
-        <div className="absolute inset-0 bg-grid opacity-30" />
+      <section className="section-pad relative overflow-hidden" style={{ background: "var(--yellow)" }}>
+        <svg viewBox="0 0 200 200" className="absolute w-80 h-80 opacity-30 pointer-events-none"
+          style={{ top: "-20%", right: "5%", fill: "rgba(255,255,255,0.6)" }} aria-hidden="true">
+          <path transform="translate(100 100)"
+            d="M42.7,-61.4C55.5,-54.4,66.3,-42.4,70.9,-28.3C75.5,-14.2,73.9,2.1,68.4,16.7C63,31.3,53.7,44.1,42.1,53.4C30.6,62.7,16.7,68.5,0.4,68.1C-16,67.7,-32,61.1,-44.6,51.5C-57.2,41.9,-66.4,29.4,-70.4,15C-74.4,0.6,-73.1,-15.7,-65.9,-28.9C-58.7,-42.1,-45.5,-52.1,-31.7,-58.8C-17.9,-65.5,-3.4,-68.9,8.9,-67.4C21.2,-65.9,29.9,-68.5,42.7,-61.4Z" />
+        </svg>
         <div className="wrap relative text-center">
-          <h2 className="text-white mb-4">Work with us or learn from us</h2>
-          <p className="text-slate-400 max-w-lg mx-auto mb-8">
+          <h2 className="mb-4" style={{ color: "var(--ink)" }}>Work with us or learn from us</h2>
+          <p className="max-w-lg mx-auto mb-8" style={{ color: "var(--ink-mid)" }}>
             Whether you need enterprise AI solutions or want to build your engineering
             career with us — we&apos;re available.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
-            <Link href="/contact" className="btn btn-primary">Get in touch</Link>
-            <Link href="/internships" className="btn btn-secondary">View internships</Link>
+            <Link href="/contact" className="btn btn-primary btn-lg">
+              Get in touch
+              <span className="arrow-pill" aria-hidden="true">
+                <svg width="11" height="11" fill="none" stroke="#111" strokeWidth="2.5" viewBox="0 0 24 24">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </span>
+            </Link>
+            <Link href="/internships" className="btn btn-secondary btn-lg">View internships</Link>
           </div>
         </div>
       </section>
