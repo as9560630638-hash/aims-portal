@@ -3,6 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Internship Tracks — Web Dev & AI/ML",
   description:
@@ -10,16 +12,20 @@ export const metadata: Metadata = {
 };
 
 async function getPrograms() {
-  const programs = await prisma.program.findMany({
-    where: { isActive: true },
-    orderBy: [{ trackSlug: "asc" }, { durationWeeks: "asc" }],
-  });
-  return programs.map((p) => ({
-    ...p,
-    highlights: JSON.parse(p.highlights) as string[],
-    syllabus: JSON.parse(p.syllabus) as Array<{ module: string; topics: string[] }>,
-    techStack: JSON.parse(p.techStack) as string[],
-  }));
+  try {
+    const programs = await prisma.program.findMany({
+      where: { isActive: true },
+      orderBy: [{ trackSlug: "asc" }, { durationWeeks: "asc" }],
+    });
+    return programs.map((p) => ({
+      ...p,
+      highlights: JSON.parse(p.highlights) as string[],
+      syllabus: JSON.parse(p.syllabus) as Array<{ module: string; topics: string[] }>,
+      techStack: JSON.parse(p.techStack) as string[],
+    }));
+  } catch {
+    return [];
+  }
 }
 
 const tierColors: Record<string, string> = {

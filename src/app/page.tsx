@@ -2,17 +2,23 @@ import Image from "next/image";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 
+export const dynamic = "force-dynamic";
+
 async function getPrograms() {
-  const programs = await prisma.program.findMany({
-    where: { isActive: true },
-    orderBy: [{ trackSlug: "asc" }, { durationWeeks: "asc" }],
-    take: 4,
-  });
-  return programs.map((p) => ({
-    ...p,
-    highlights: JSON.parse(p.highlights) as string[],
-    techStack: JSON.parse(p.techStack) as string[],
-  }));
+  try {
+    const programs = await prisma.program.findMany({
+      where: { isActive: true },
+      orderBy: [{ trackSlug: "asc" }, { durationWeeks: "asc" }],
+      take: 4,
+    });
+    return programs.map((p) => ({
+      ...p,
+      highlights: JSON.parse(p.highlights) as string[],
+      techStack: JSON.parse(p.techStack) as string[],
+    }));
+  } catch {
+    return [];
+  }
 }
 
 const stats = [

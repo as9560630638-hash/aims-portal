@@ -4,29 +4,32 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 
+export const dynamic = "force-dynamic";
+
 type Params = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const { slug } = await params;
-  const program = await prisma.program.findUnique({ where: { slug } });
-  if (!program) return { title: "Not Found" };
-  return {
-    title: `${program.title} Internship`,
-    description: program.description,
-  };
-}
-
-export async function generateStaticParams() {
-  const programs = await prisma.program.findMany({ select: { slug: true } });
-  return programs.map((p) => ({ slug: p.slug }));
+  try {
+    const { slug } = await params;
+    const program = await prisma.program.findUnique({ where: { slug } });
+    if (!program) return { title: "Not Found" };
+    return { title: `${program.title} Internship`, description: program.description };
+  } catch {
+    return { title: "Internship Details" };
+  }
 }
 
 export default async function ProgramDetailPage({ params }: Params) {
   const { slug } = await params;
-  const raw = await prisma.program.findUnique({
-    where: { slug, isActive: true },
-    include: { projects: { orderBy: { order: "asc" } } },
-  });
+  let raw;
+  try {
+    raw = await prisma.program.findUnique({
+      where: { slug, isActive: true },
+      include: { projects: { orderBy: { order: "asc" } } },
+    });
+  } catch {
+    notFound();
+  }
   if (!raw) notFound();
 
   const program = {

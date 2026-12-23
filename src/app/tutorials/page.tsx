@@ -2,6 +2,8 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Tutorials — Web Dev & AI/ML Written Guides",
   description:
@@ -9,11 +11,15 @@ export const metadata: Metadata = {
 };
 
 async function getTutorials() {
-  const tutorials = await prisma.tutorial.findMany({
-    include: { module: { select: { title: true, slug: true, order: true } } },
-    orderBy: [{ module: { order: "asc" } }, { order: "asc" }],
-  });
-  return tutorials.map((t) => ({ ...t, tags: JSON.parse(t.tags) as string[] }));
+  try {
+    const tutorials = await prisma.tutorial.findMany({
+      include: { module: { select: { title: true, slug: true, order: true } } },
+      orderBy: [{ module: { order: "asc" } }, { order: "asc" }],
+    });
+    return tutorials.map((t) => ({ ...t, tags: JSON.parse(t.tags) as string[] }));
+  } catch {
+    return [];
+  }
 }
 
 const difficultyColor: Record<string, string> = {
