@@ -1,0 +1,13 @@
+.next/
+node_modules/
+prisma/dev.db
+prisma/dev.db-journal
+prisma/prisma/
+.env.local
+.env*.local
+out/
+build/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+.vercel

@@ -1,0 +1,237 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  phone        String
+  college      String?
+  passwordHash String
+  role         String   @default("STUDENT") // STUDENT | ADMIN
+  createdAt    DateTime @default(now())
+
+  enrollments        Enrollment[]
+  orders             Order[]
+  tutorialProgress   TutorialProgress[]
+  projectSubmissions ProjectSubmission[]
+  certificates       Certificate[]
+
+  @@index([email])
+}
+
+model Program {
+  id               String   @id @default(cuid())
+  slug             String   @unique
+  title            String
+  trackSlug        String
+  trackName        String
+  tier             String
+  durationWeeks    Int
+  priceInr         Int
+  originalPriceInr Int?
+  description      String
+  highlights       String // JSON array string
+  syllabus         String // JSON array of modules
+  techStack        String // JSON array of tech names
+  isActive         Boolean  @default(true)
+  batchStart       String?
+  createdAt        DateTime @default(now())
+
+  enrollments Enrollment[]
+  orders      Order[]
+  projects    ProjectRequirement[]
+
+  @@index([trackSlug])
+  @@index([slug])
+}
+
+model PromoCode {
+  id          String    @id @default(cuid())
+  code        String    @unique
+  discountPct Int
+  expiresAt   DateTime?
+  usesLeft    Int       @default(100)
+  createdAt   DateTime  @default(now())
+
+  orders Order[]
+}
+
+model Order {
+  id          String   @id @default(cuid())
+  userId      String
+  programId   String
+  promoCodeId String?
+  amountInr   Int
+  status      String   @default("CREATED") // CREATED | PAID | FAILED | REFUNDED
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user       User       @relation(fields: [userId], references: [id])
+  program    Program    @relation(fields: [programId], references: [id])
+  promoCode  PromoCode? @relation(fields: [promoCodeId], references: [id])
+  payment    Payment?
+  enrollment Enrollment?
+
+  @@index([userId])
+  @@index([programId])
+}
+
+model Payment {
+  id               String   @id @default(cuid())
+  orderId          String   @unique
+  gateway          String // "razorpay" | "stripe" | "sandbox"
+  gatewayOrderId   String?
+  gatewayPaymentId String?
+  gatewaySignature String?
+  amountInr        Int
+  status           String   @default("PENDING") // PENDING | SUCCESS | FAILED
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  order Order @relation(fields: [orderId], references: [id])
+
+  @@index([orderId])
+}
+
+model Enrollment {
+  id        String    @id @default(cuid())
+  userId    String
+  programId String
+  orderId   String    @unique
+  status    String    @default("PENDING") // PENDING | ACTIVE | COMPLETED | CANCELLED
+  startedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  user        User    @relation(fields: [userId], references: [id])
+  program     Program @relation(fields: [programId], references: [id])
+  order       Order   @relation(fields: [orderId], references: [id])
+  certificate Certificate?
+
+  @@unique([userId, programId])
+  @@index([userId])
+  @@index([programId])
+}
+
+model TutorialModule {
+  id        String   @id @default(cuid())
+  trackSlug String
+  slug      String
+  title     String
+  order     Int
+  createdAt DateTime @default(now())
+
+  articles Tutorial[]
+
+  @@unique([trackSlug, slug])
+  @@index([trackSlug])
+}
+
+model Tutorial {
+  id          String   @id @default(cuid())
+  moduleId    String
+  trackSlug   String
+  articleSlug String
+  title       String
+  content     String
+  excerpt     String
+  difficulty  String   @default("Beginner")
+  readMinutes Int      @default(5)
+  isPreview   Boolean  @default(false)
+  order       Int
+  tags        String // JSON array string
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  module   TutorialModule     @relation(fields: [moduleId], references: [id])
+  progress TutorialProgress[]
+
+  @@unique([trackSlug, articleSlug])
+  @@index([trackSlug])
+  @@index([moduleId])
+}
+
+model TutorialProgress {
+  id          String   @id @default(cuid())
+  userId      String
+  tutorialId  String
+  completedAt DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id])
+  tutorial Tutorial @relation(fields: [tutorialId], references: [id])
+
+  @@unique([userId, tutorialId])
+  @@index([userId])
+}
+
+model ProjectRequirement {
+  id          String @id @default(cuid())
+  programId   String
+  title       String
+  description String
+  rubric      String // JSON array of rubric items
+  order       Int
+
+  program     Program             @relation(fields: [programId], references: [id])
+  submissions ProjectSubmission[]
+
+  @@index([programId])
+}
+
+model ProjectSubmission {
+  id            String    @id @default(cuid())
+  userId        String
+  requirementId String
+  githubUrl     String
+  demoUrl       String
+  videoUrl      String?
+  notes         String?
+  status        String    @default("SUBMITTED") // SUBMITTED | CHANGES_REQUESTED | APPROVED
+  score         Int?
+  feedback      String?
+  submittedAt   DateTime  @default(now())
+  reviewedAt    DateTime?
+
+  user        User               @relation(fields: [userId], references: [id])
+  requirement ProjectRequirement @relation(fields: [requirementId], references: [id])
+
+  @@index([userId])
+  @@index([requirementId])
+}
+
+model Certificate {
+  id           String   @id @default(cuid())
+  code         String   @unique
+  userId       String
+  enrollmentId String   @unique
+  trackName    String
+  programTitle String
+  grade        String?
+  issuedAt     DateTime @default(now())
+
+  user       User       @relation(fields: [userId], references: [id])
+  enrollment Enrollment @relation(fields: [enrollmentId], references: [id])
+
+  @@index([code])
+  @@index([userId])
+}
+
+model Inquiry {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String
+  email     String
+  subject   String?
+  message   String
+  status    String   @default("NEW") // NEW | SEEN | REPLIED | CLOSED
+  createdAt DateTime @default(now())
+
+  @@index([status])
+}
