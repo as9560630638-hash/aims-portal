@@ -489,6 +489,53 @@ code:not(pre code) {
 .blob-float   { animation: blobFloat 11s ease-in-out infinite; }
 .blob-float-2 { animation: blobFloat 15s ease-in-out infinite; animation-delay: -6s; }
 
+/* ── Drift — organic 2-axis float for decorative shapes ──── */
+@keyframes drift {
+  0%, 100% { translate: 0 0; }
+  33%       { translate: 14px -10px; }
+  66%       { translate: -10px 12px; }
+}
+.drift   { animation: drift 16s ease-in-out infinite; }
+.drift-2 { animation: drift 20s ease-in-out infinite; animation-delay: -5s; }
+.drift-3 { animation: drift 24s ease-in-out infinite; animation-delay: -12s; }
+
+/* ── Twinkle — sparkles & stars ──────────────────────────── */
+@keyframes twinkle {
+  0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  50%       { opacity: 0.35; transform: scale(0.72) rotate(45deg); }
+}
+.twinkle   { animation: twinkle 3.2s ease-in-out infinite; }
+.twinkle-2 { animation: twinkle 4.1s ease-in-out infinite; animation-delay: -1.5s; }
+.twinkle-3 { animation: twinkle 5.3s ease-in-out infinite; animation-delay: -2.8s; }
+
+/* ── Wobble — gentle rotation ────────────────────────────── */
+@keyframes wobble {
+  0%, 100% { transform: rotate(-3deg); }
+  50%       { transform: rotate(3deg); }
+}
+.wobble   { animation: wobble 8s ease-in-out infinite; }
+.wobble-2 { animation: wobble 11s ease-in-out infinite; animation-delay: -3s; }
+
+/* ── Slow spin — for accent shapes ───────────────────────── */
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spinSlow 25s linear infinite; }
+
+/* ── Yellow highlight behind text (Miyama style) ─────────── */
+.text-highlight {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+}
+.text-highlight::before {
+  content: "";
+  position: absolute;
+  left: -6px; right: -6px; top: 10%; bottom: 8%;
+  background: var(--yellow);
+  border-radius: 16px;
+  transform: rotate(-1.2deg);
+  z-index: -1;
+}
+
 /* ── Stat number counter fade-in ─────────────────────────── */
 @keyframes numIn {
   from { opacity: 0; transform: translateY(12px) scale(0.9); }
