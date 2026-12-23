@@ -75,15 +75,58 @@ export default async function AdminPage() {
         {/* Quick nav */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
           {[
-            { href: "/admin/students", label: "Manage Students", icon: "👥", desc: "View enrollments & payments" },
-            { href: "/admin/submissions", label: "Review Projects", icon: "🔍", desc: `${pendingSubmissions} pending reviews` },
-            { href: "/admin/inquiries", label: "Inquiries", icon: "✉️", desc: `${newInquiries} unread inquiries` },
-            { href: "/certifications", label: "Certificates", icon: "🏆", desc: `${certCount} issued` },
+            {
+              href: "/admin/students",
+              label: "Manage Students",
+              desc: "View enrollments & payments",
+              icon: (
+                <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              ),
+            },
+            {
+              href: "/admin/submissions",
+              label: "Review Projects",
+              desc: `${pendingSubmissions} pending reviews`,
+              icon: (
+                <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.35-4.35" />
+                </svg>
+              ),
+            },
+            {
+              href: "/admin/inquiries",
+              label: "Inquiries",
+              desc: `${newInquiries} unread inquiries`,
+              icon: (
+                <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <polyline points="22,4 12,13 2,4" />
+                </svg>
+              ),
+            },
+            {
+              href: "/certifications",
+              label: "Certificates",
+              desc: `${certCount} issued`,
+              icon: (
+                <svg width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24">
+                  <circle cx="12" cy="8" r="6" />
+                  <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" />
+                </svg>
+              ),
+            },
           ].map((l) => (
-            <Link key={l.href} href={l.href} className="card p-5 group hover:border-cyan-500/25">
-              <div className="text-3xl mb-3">{l.icon}</div>
-              <div className="text-white font-semibold text-sm mb-1 group-hover:text-cyan-400 transition-colors">{l.label}</div>
-              <div className="text-xs text-slate-500">{l.desc}</div>
+            <Link key={l.href} href={l.href} className="card p-5 group" style={{ "--hover-border": "rgba(6,182,212,0.2)" } as React.CSSProperties}>
+              <div className="w-9 h-9 rounded-lg flex items-center justify-center mb-4" style={{ background: "var(--accent-muted)", color: "var(--accent)" }}>
+                {l.icon}
+              </div>
+              <div className="text-sm font-semibold mb-1 group-hover:text-cyan-400 transition-colors" style={{ color: "var(--text-primary)" }}>{l.label}</div>
+              <div className="text-xs" style={{ color: "var(--text-muted)" }}>{l.desc}</div>
             </Link>
           ))}
         </div>
